@@ -41,7 +41,7 @@ Config {
         [ Run XMonadLog
 
           -- cpu activity monitor
-        , Run Cpu      [ "-t", "<fn=1>\62171</fn> <total>%"
+        , Run Cpu      [ "-t", "<fn=1>\xf109</fn> <total>%"
                        , "-L", "3"
                        , "-H", "50"
                        , "--high", "red"
