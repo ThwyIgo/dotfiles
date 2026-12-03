@@ -96,7 +96,7 @@
   };
   services.kdeconnect.enable = true;
   services.ollama = {
-    enable = true;
+    enable = false;
     acceleration = "cuda";
     package = pkgs.ollama-cuda;
   };
@@ -125,6 +125,21 @@
   };
 
   xdg.enable = true;
+  xdg.portal = {
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      umbriel
+      luciole
+    ];
+
+    config.common = {
+      default = [ "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "umbriel" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "umbriel" ];
+    };
+  };
+
   xdg.configFile = lib.pipe (builtins.readDir minimal-emacs-src) [
     (lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".el" name))
     (lib.mapAttrs' (name: _: lib.nameValuePair "emacs/${name}" {

@@ -1,5 +1,4 @@
 [Added Associations]
-x-scheme-handler/bruno=bruno.desktop;
 
 [Default Applications]
 application/xhtml+xml=librewolf.desktop

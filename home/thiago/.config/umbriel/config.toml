@@ -25,7 +25,7 @@ files = ["noctalia.toml"]
 #
 [general]
 autostart = ["noctalia"]
-# xwayland = false
+xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
@@ -46,9 +46,9 @@ autostart = ["noctalia"]
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast

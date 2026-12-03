@@ -1,22 +1,12 @@
 config_version = 20
 
 [bar.default]
-end = [
-    "media",
-    "tray",
-    "notifications",
-    "network",
-    "bluetooth",
-    "volume",
-    "brightness",
-    "battery",
-    "control-center",
-    "session"
-]
+center = [ "active_window" ]
+end = [ "media", "tray", "network", "bluetooth", "volume", "brightness", "battery", "notifications", "clock" ]
 margin_ends = "0%"
 radius = 0
 shadow = false
-start = [ "workspaces", "active_window" ]
+start = [ "control-center", "workspaces" ]
 thickness = 20
 
 [battery]
@@ -157,3 +147,9 @@ path = "/home/thiago/Imagens/wallpaper.jpg"
 
 [widget.media]
 hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.volume]
+peek = true

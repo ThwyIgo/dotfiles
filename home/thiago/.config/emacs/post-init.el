@@ -401,7 +401,22 @@
 (use-package apheleia
   :commands (apheleia-mode
              apheleia-global-mode)
-  :hook ((prog-mode . apheleia-mode)))
+  :hook ((prog-mode . apheleia-mode))
+  :config
+  ;; C# (csharpier)
+  (setf (alist-get 'csharpier apheleia-formatters)
+        '("csharpier" "format" "--write-stdout"))
+
+  ;; Nix (alejandra)
+  (setf (alist-get 'alejandra apheleia-formatters)
+        '("alejandra" "--quiet"))
+
+  ;; Associate major-modes
+  (dolist (pair '((csharp-ts-mode . csharpier)
+                  (rust-ts-mode   . rustfmt)
+                  (python-ts-mode . ruff)
+                  (nix-ts-mode    . alejandra)))
+    (setf (alist-get (car pair) apheleia-mode-alist) (cdr pair))))
 
 ;; The stripspace Emacs package provides stripspace-local-mode, a minor mode
 ;; that automatically removes trailing whitespace and blank lines at the end of
