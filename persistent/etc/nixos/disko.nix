@@ -13,8 +13,9 @@
   };
 
   disko.devices.disk.main = {
+    # Use `ls -l /dev/disk/by-id/` to find the device serial.
     # Use `readlink -f /dev/disk/by-id/{{...}}` to check if the id is correct
-    device = "/dev/vda";
+    device = "/dev/disk/by-id/???";
     type = "disk";
     content = {
       type = "gpt";
@@ -80,7 +81,9 @@
   };
 
   disko.devices.disk.home = {
-    device = "/dev/vdb";
+    # Use `ls -l /dev/disk/by-id/` to find the device serial.
+    # Use `readlink -f /dev/disk/by-id/{{...}}` to check if the id is correct
+    device = "/dev/disk/by-id/???";
     type = "disk";
     content = {
       type = "gpt";

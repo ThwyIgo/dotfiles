@@ -60,8 +60,6 @@
 
   #### SECURITY / HARDENING CONFIG ####
 
-  security.apparmor.enable = true;
-
   boot.kernel.sysctl = {
     # Prevent replacing the running kernel without breaking hibernation
     "kernel.kexec_load_disabled" = 1;
@@ -141,7 +139,7 @@
     description = "";
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "libvirtd" ];
-    # mkpasswd -m sha-512 | sudo tee /persistent/etc/secrets/user-passwd.txt
+    # mkpasswd -m sha-512 | sudo tee /persistent/etc/secrets/user-passwd.txt && chmod 0400 /persistent/etc/secrets/user-passwd.txt
     hashedPasswordFile = "/persistent/etc/secrets/user-passwd.txt";
   };
   home-manager.users.user = ./home-manager/user.nix;
