@@ -56,6 +56,7 @@
     "iommu.strict=1" # Remove if I/O performance is slow. You'll be vulnerable to some very sophisticated attacks.
     "efi=disable_early_pci_dma" # Remove if any PCI device fails to initialize at boot
     "systemd.tpm2_measured_os=1"
+    "amdgpu.sg_display=0" # Fix screen artifacting caused by "iommu.passthrough=0"
   ];
 
   #### SECURITY / HARDENING CONFIG ####
@@ -122,6 +123,11 @@
     enable = true;
     pulse.enable = true;
   };
+
+  hardware.bluetooth.enable = true;
+
+  services.tuned.enable = true;
+  services.upower.enable = true;
 
   # Fix slow wi-fi if bluetooth is on
   hardware.enableRedistributableFirmware = true;

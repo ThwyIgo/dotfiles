@@ -10,7 +10,6 @@
     # spotify
     pix
     celluloid
-    thunderbird
     obs-studio
     kdePackages.kdenlive
     gimp
@@ -131,6 +130,8 @@
       "keepassxc-browser@keepassxc.org"
     ];
   };
+
+  programs.thunderbird.enable = true;
 
   programs.git = {
     enable = true;

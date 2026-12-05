@@ -1,0 +1,13 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+chooser_show_hidden = false
+corner_radius_scale = 0.3
+disk_usage_limit = 1000000
+folder_size_limit = 100000
+show_hidden = false
+show_preview = false
+show_sidebar = true
+single_click_location_edit = true
+typing_mode = "filter"
