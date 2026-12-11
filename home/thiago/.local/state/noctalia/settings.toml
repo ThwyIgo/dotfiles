@@ -125,6 +125,7 @@ settings_show_advanced = false
 builtin = "Dracula"
 community_palette = "Oxocarbon"
 mode = "dark"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -145,11 +146,11 @@ path = "/home/thiago/Imagens/wallpaper.jpg"
 [wallpaper.monitors.eDP-1]
 path = "/home/thiago/Imagens/wallpaper.jpg"
 
+[widget.brightness]
+peek = true
+
 [widget.media]
 hide_when_no_media = true
 
 [widget.network]
 show_label = false
-
-[widget.volume]
-peek = true
